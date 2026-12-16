@@ -12,10 +12,15 @@ DIST="$PWD/dist"
 APPDIR="$DIST/$APP.app"
 
 echo "▸ Compiling (release)…"
-swift build -c release --scratch-path "$SCRATCH" --arch arm64 --arch x86_64 2>/dev/null \
-  || swift build -c release --scratch-path "$SCRATCH"
-BIN="$(swift build -c release --scratch-path "$SCRATCH" --show-bin-path)/$APP"
-[[ -f "$BIN" ]] || BIN="$(find "$SCRATCH" -path "*release/$APP" -type f | head -1)"
+FLAGS=(-c release --scratch-path "$SCRATCH")
+UNIVERSAL=(--arch arm64 --arch x86_64)
+# Universal builds need full Xcode; fall back to this Mac's architecture without it
+if swift build $FLAGS $UNIVERSAL; then
+  BIN="$(swift build $FLAGS $UNIVERSAL --show-bin-path)/$APP"
+else
+  swift build $FLAGS
+  BIN="$(swift build $FLAGS --show-bin-path)/$APP"
+fi
 
 echo "▸ Assembling app bundle…"
 rm -rf "$DIST"; mkdir -p "$APPDIR/Contents/MacOS" "$APPDIR/Contents/Resources"
