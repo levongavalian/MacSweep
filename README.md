@@ -29,7 +29,7 @@ The planet is the chart. Each colored band covers as much of its surface as that
 
 ## Install
 
-Open `MacSweep.dmg` and drag MacSweep into Applications. It needs macOS 14 or later and runs on Apple silicon and Intel.
+[Download MacSweep.dmg](https://github.com/levongavalian/MacSweep/releases/latest/download/MacSweep.dmg), open it and drag MacSweep into Applications. It needs macOS 14 or later and runs on Apple silicon and Intel.
 
 The app isn't notarized by Apple, so macOS blocks it the first time. Open it once, then go to **System Settings → Privacy & Security** and choose **Open Anyway**.
 
