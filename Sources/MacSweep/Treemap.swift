@@ -5,13 +5,14 @@ enum TreemapLayout {
     static func rects(for values: [Double], in bounds: CGRect) -> [CGRect] {
         let sum = values.reduce(0, +)
         guard sum > 0, bounds.width > 0, bounds.height > 0 else { return values.map { _ in .zero } }
-        let areas = values.map { $0 / sum * bounds.width * bounds.height }
+        let area = Double(bounds.width * bounds.height)
+        let areas: [Double] = values.map { $0 / sum * area }
         var out: [CGRect] = []
         var free = bounds
         var i = 0
         while i < areas.count {
-            let side = min(free.width, free.height)
-            var row = [areas[i]]
+            let side = Double(min(free.width, free.height))
+            var row: [Double] = [areas[i]]
             while i + row.count < areas.count, worst(row + [areas[i + row.count]], side) <= worst(row, side) {
                 row.append(areas[i + row.count])
             }
